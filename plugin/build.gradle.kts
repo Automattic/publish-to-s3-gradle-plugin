@@ -1,7 +1,7 @@
 plugins {
     id("java-gradle-plugin")
-    id("org.jetbrains.kotlin.jvm") version "1.6.10"
-    id("io.gitlab.arturbosch.detekt").version("1.17.0")
+    id("org.jetbrains.kotlin.jvm") version "1.9.25"
+    id("io.gitlab.arturbosch.detekt").version("1.23.8")
     id("maven-publish")
 }
 
@@ -43,6 +43,10 @@ gradlePlugin {
 java {
     sourceCompatibility = JavaVersion.VERSION_1_8
     targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+    kotlinOptions.jvmTarget = "1.8"
 }
 
 // Add a source set for the functional test suite
